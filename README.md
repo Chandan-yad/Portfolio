@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal portfolio: about me, featured projects, skills and contact links.
+My personal portfolio: projects, skills, achievements and contact links.
 
 **Live:** https://chandan-yad.github.io/Portfolio/
 

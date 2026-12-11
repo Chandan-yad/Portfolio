@@ -3,240 +3,517 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chandan Yadav | Portfolio</title>
-<meta name="description" content="Chandan Yadav, B.Tech CS student at KIET: projects, skills and contact links.">
+<title>Chandan Kumar Yadav | Portfolio</title>
+<meta name="description" content="Chandan Kumar Yadav: B.Tech CS student at KIET building full-stack, DevOps and AI projects. Innotech 2026 winner, AWS Certified Cloud Practitioner.">
+<meta name="theme-color" content="#07070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root {
-    --bg: #fafaf9;
-    --surface: #ffffff;
-    --text: #1c1917;
-    --muted: #57534e;
-    --border: #e7e5e4;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0c0a09;
-      --surface: #1c1917;
-      --text: #f5f5f4;
-      --muted: #a8a29e;
-      --border: #292524;
-      --accent: #60a5fa;
-      --accent-soft: #172554;
-    }
+    --bg: #07070d;
+    --bg-2: #0d0d17;
+    --card: rgba(255,255,255,0.035);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #ececf1;
+    --muted: #9a9ab0;
+    --violet: #8b5cf6;
+    --cyan: #22d3ee;
+    --pink: #f472b6;
+    --amber: #fbbf24;
+    --grad: linear-gradient(120deg, var(--violet), var(--cyan));
+    --radius: 18px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .display { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--violet); color: #fff; }
+
+  /* Background glow + grid */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; animation: drift 18s ease-in-out infinite alternate; }
+  .blob.b1 { width: 520px; height: 520px; background: var(--violet); top: -160px; left: -120px; }
+  .blob.b2 { width: 460px; height: 460px; background: var(--cyan); top: 40px; right: -160px; opacity: .3; animation-delay: -6s; }
+  .blob.b3 { width: 380px; height: 380px; background: var(--pink); top: 60%; left: 40%; opacity: .15; animation-delay: -12s; }
+  @keyframes drift { to { transform: translate(60px, 40px) scale(1.1); } }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+  nav { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto; padding: 10px 14px 10px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(13,13,23,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--card-border); border-radius: 999px;
+    width: calc(100% - 32px);
   }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-  .logo { font-weight: 700; color: var(--text); }
-  nav ul { display: flex; gap: 24px; list-style: none; }
-  nav ul a { color: var(--muted); font-size: 0.95rem; }
-  nav ul a:hover { color: var(--text); text-decoration: none; }
+  .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 1.15rem; }
+  .logo span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 6px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: .92rem; padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+  .nav-links a.cta { color: #fff; background: var(--grad); font-weight: 600; }
+  .nav-links a.cta:hover { opacity: .9; }
 
   /* Hero */
-  .hero { padding: 96px 0 72px; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px; }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
-  .hero p { color: var(--muted); font-size: 1.15rem; max-width: 620px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--surface);
-    color: var(--text); font-weight: 600; font-size: 0.95rem;
-    transition: border-color .2s, transform .2s;
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 140px 0 80px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 10px; border-radius: 999px;
+    background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.25);
+    color: var(--cyan); font-size: .85rem; font-weight: 500; margin-bottom: 26px;
   }
-  .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0c0a09; } }
-  .btn svg { width: 18px; height: 18px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: ping 2s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.04; margin-bottom: 22px; }
+  .grad-text { background: linear-gradient(120deg, var(--violet), var(--cyan), var(--pink), var(--violet)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+  @keyframes shine { to { background-position: 300% 0; } }
+  .role { font-family: "Space Grotesk"; font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--muted); margin-bottom: 18px; min-height: 1.6em; }
+  .role b { color: var(--text); font-weight: 600; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--cyan); vertical-align: -3px; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.lead { color: var(--muted); font-size: 1.08rem; max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: .95rem;
+    border: 1px solid var(--card-border); background: rgba(255,255,255,.04);
+    transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.07); }
+  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 10px 30px -10px rgba(139,92,246,.7); }
+  .btn.primary:hover { box-shadow: 0 16px 40px -10px rgba(139,92,246,.9); }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .socials { display: flex; gap: 10px; margin-top: 26px; }
+  .icon-btn {
+    width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+    border: 1px solid var(--card-border); background: rgba(255,255,255,.03); color: var(--muted);
+    transition: color .2s, border-color .2s, transform .2s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--violet); transform: translateY(-2px); }
+  .icon-btn svg { width: 19px; height: 19px; }
+
+  /* Terminal card */
+  .terminal {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    background: rgba(13,13,23,.85); border: 1px solid var(--card-border);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(139,92,246,.15);
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .86rem;
+    transform: perspective(1200px) rotateY(-6deg) rotateX(3deg);
+    transition: transform .5s;
+  }
+  .terminal:hover { transform: none; }
+  .terminal::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .5; pointer-events: none; }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--card-border); background: rgba(255,255,255,.02); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .term-bar i:nth-child(1) { background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span { margin-left: 10px; color: var(--muted); font-size: .78rem; }
+  .term-body { padding: 20px 22px 24px; line-height: 1.85; white-space: pre-wrap; }
+  .t-p { color: var(--cyan); } .t-k { color: var(--pink); } .t-s { color: #a5f3a0; } .t-c { color: #6b6b85; } .t-n { color: var(--amber); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -20px; }
+  .stat { padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--card-border); }
+  .stat .num { font-family: "Space Grotesk"; font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+  .stat .num.g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat .lbl { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 
   /* Sections */
-  section { padding: 56px 0; border-top: 1px solid var(--border); }
-  h2 { font-size: 1.6rem; letter-spacing: -0.01em; margin-bottom: 28px; }
+  section { padding: 110px 0 0; }
+  .sec-head { margin-bottom: 44px; }
+  .kicker { font-family: "JetBrains Mono", monospace; color: var(--cyan); font-size: .85rem; margin-bottom: 10px; }
+  .sec-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; }
+  .sec-head p { color: var(--muted); margin-top: 12px; max-width: 560px; }
+
+  /* Cards w/ spotlight */
+  .card {
+    position: relative; border-radius: var(--radius); background: var(--card); border: 1px solid var(--card-border);
+    overflow: hidden; transition: border-color .3s, transform .3s;
+  }
+  .card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,.14), transparent 60%);
+  }
+  .card:hover { border-color: rgba(139,92,246,.4); transform: translateY(-4px); }
+  .card:hover::after { opacity: 1; }
 
   /* Projects */
-  .projects { display: grid; gap: 20px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 28px;
-    transition: border-color .2s, box-shadow .2s;
+  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .project { padding: 32px; display: flex; flex-direction: column; }
+  .project.feature { grid-column: span 6; display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; padding: 40px; }
+  .project.half { grid-column: span 3; }
+  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .p-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: .76rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+  .badge.win { color: var(--amber); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.08); }
+  .badge.v { color: #c4b5fd; border-color: rgba(139,92,246,.35); background: rgba(139,92,246,.08); }
+  .badge.c { color: var(--cyan); border-color: rgba(34,211,238,.3); background: rgba(34,211,238,.07); }
+  .badge.p { color: #f9a8d4; border-color: rgba(244,114,182,.3); background: rgba(244,114,182,.07); }
+  .year { font-family: "JetBrains Mono"; color: var(--muted); font-size: .82rem; }
+  .project h3 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 10px; }
+  .project.feature h3 { font-size: 2.1rem; }
+  .project .desc { color: var(--muted); }
+  .points { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+  .points li { position: relative; padding-left: 26px; color: #c9c9d6; font-size: .95rem; }
+  .points li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--grad); transform: rotate(45deg); }
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 22px; }
+  .tech li { font-family: "JetBrains Mono"; font-size: .76rem; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,.05); color: #c9c9d6; border: 1px solid var(--card-border); }
+  .p-links { display: flex; gap: 18px; margin-top: auto; padding-top: 24px; }
+  .p-links a { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: .92rem; color: var(--text); }
+  .p-links a:hover { color: var(--cyan); }
+  .p-links svg { width: 17px; height: 17px; }
+  .feature-side { display: flex; flex-direction: column; }
+  .arch {
+    border-radius: 14px; border: 1px solid var(--card-border); background: rgba(0,0,0,.25); padding: 18px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 4px;
   }
-  .card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
-  .card h3 { font-size: 1.25rem; }
-  .badge { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
-  .card p { color: var(--muted); }
-  .card ul.points { color: var(--muted); margin: 12px 0 0 20px; }
-  .card ul.points li { margin-bottom: 4px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; list-style: none; }
-  .tags li { font-size: 0.82rem; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); }
-  .links { margin-top: 18px; font-weight: 600; font-size: 0.95rem; }
+  .arch div { padding: 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--card-border); font-size: .82rem; color: var(--muted); }
+  .arch b { display: block; color: var(--text); font-family: "Space Grotesk"; font-size: .95rem; margin-bottom: 2px; }
 
   /* Skills */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
-  .skills h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 12px; }
-  .skills .tags { margin-top: 0; }
-  .skills .tags li { color: var(--text); background: var(--surface); }
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .skill { padding: 26px; }
+  .skill .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; font-size: 1.2rem; }
+  .skill h3 { font-size: 1.1rem; margin-bottom: 14px; }
+  .skill ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill li { font-size: .84rem; padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid var(--card-border); color: #d4d4e0; }
+
+  /* Achievements timeline */
+  .two-col { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
+  .timeline { padding: 32px; }
+  .timeline ol { list-style: none; position: relative; }
+  .timeline ol::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--violet), var(--cyan), transparent); }
+  .timeline li { position: relative; padding: 0 0 26px 36px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--violet); }
+  .timeline li.gold::before { border-color: var(--amber); box-shadow: 0 0 16px rgba(251,191,36,.6); }
+  .timeline .when { font-family: "JetBrains Mono"; font-size: .78rem; color: var(--cyan); }
+  .timeline h3 { font-size: 1.1rem; margin: 2px 0 2px; }
+  .timeline p { color: var(--muted); font-size: .92rem; }
+  .certs { padding: 32px; }
+  .certs h3.title, .timeline h3.title { font-size: 1.25rem; margin-bottom: 22px; }
+  .cert { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--card-border); }
+  .cert:last-child { border-bottom: 0; }
+  .cert .ci { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-family: "Space Grotesk"; font-size: .8rem; }
+  .cert b { display: block; font-weight: 600; font-size: .95rem; }
+  .cert span { color: var(--muted); font-size: .84rem; }
 
   /* Education */
-  .edu { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .edu h3 { font-size: 1.1rem; }
+  .edu { padding: 34px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .edu-left { display: flex; gap: 20px; align-items: center; }
+  .edu-ico { width: 58px; height: 58px; border-radius: 16px; background: var(--grad); display: grid; place-items: center; font-size: 1.6rem; flex-shrink: 0; }
+  .edu h3 { font-size: 1.35rem; }
   .edu p { color: var(--muted); }
+  .edu .yr { font-family: "JetBrains Mono"; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--card-border); color: var(--text); }
 
   /* Contact */
-  .contact p { color: var(--muted); margin-bottom: 24px; max-width: 560px; }
+  .contact {
+    position: relative; margin-top: 110px; padding: 72px 40px; text-align: center; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(circle at 20% 0%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 80% 100%, rgba(34,211,238,.25), transparent 50%), var(--bg-2);
+    border: 1px solid var(--card-border);
+  }
+  .contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin-bottom: 16px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+  .contact .actions { justify-content: center; }
 
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+  footer { padding: 48px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
+  footer a:hover { color: var(--text); }
 
-  @media (max-width: 600px) {
-    nav ul { gap: 16px; }
-    .hero { padding: 64px 0 48px; }
-    .card { padding: 22px; }
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 130px; }
+    .terminal { transform: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
+    .project.feature { grid-template-columns: 1fr; padding: 30px; }
+    .project.half { grid-column: span 6; }
+    .skills { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links li:not(:last-child) { display: none; }
+    .skills { grid-template-columns: 1fr; }
+    .project, .project.feature, .timeline, .certs { padding: 24px; }
+    .contact { padding: 52px 22px; }
+    .term-body { font-size: .78rem; padding: 16px; }
+    section { padding-top: 80px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
 <nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top">Chandan Yadav</a>
-    <ul>
+  <div class="nav-inner">
+    <a class="logo" href="#top">chandan<span>.dev</span></a>
+    <ul class="nav-links">
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="top" class="wrap">
   <header class="hero">
-    <p class="eyebrow">B.Tech CS · 3rd Year · KIET</p>
-    <h1>Hi, I'm Chandan.<br>I build tools that help people learn and ship.</h1>
-    <p>I like turning ideas into working software, from a Chrome extension that gives LeetCode hints without spoilers to data dashboards and CI/CD pipelines.</p>
-    <div class="actions">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn" href="https://github.com/Chandan-yad" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/chandan-kumar-yadav-627436327/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a>
+    <div>
+      <div class="pill"><span class="dot" aria-hidden="true"></span>Open to internships</div>
+      <h1>Hi, I'm <span class="grad-text">Chandan Kumar Yadav</span></h1>
+      <p class="role">I build <b id="typed">secure full-stack systems</b><span class="caret" aria-hidden="true"></span></p>
+      <p class="lead">B.Tech CS student at KIET Group of Institutions. I ship real projects: an Innotech 2026 winning evidence-management platform, an AI hint coach for LeetCode, and an emotion-aware robot.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="mailto:chandan79700@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+      </div>
+      <div class="socials">
+        <a class="icon-btn" href="https://github.com/Chandan-yad" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/chandan-kumar-yadav-627436327/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+        <a class="icon-btn" href="https://leetcode.com/u/2428cs1813/" target="_blank" rel="noopener" aria-label="LeetCode"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-2.365-1.89-5.832-1.63-7.872.633l-2.788 2.985v-.001c-.802.86-1.319 1.904-1.505 3.228-.065.467-.073.96-.021 1.496.027.265.067.529.128.79.015.065.029.13.043.195l.104.42c.689 2.556 2.564 4.439 5.06 5.097l.007.003c.122.029.246.054.371.073a6.029 6.029 0 0 0 1.928-.01 6.53 6.53 0 0 0 .8-.14l.045-.012c1.378-.39 2.638-1.113 3.627-2.096l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392c-.3.3-.65.539-1.033.706a2.895 2.895 0 0 1-.916.161c-.315.007-.632-.041-.936-.134a3.23 3.23 0 0 1-1.072-.524l-4.277-4.193c-.652-.64-.972-1.469-.948-2.263z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>~/chandan — zsh</span></div>
+      <div class="term-body"><span class="t-p">➜</span> <span class="t-k">whoami</span>
+<span class="t-s">chandan-kumar-yadav</span>
+<span class="t-p">➜</span> <span class="t-k">cat</span> profile.json
+{
+  <span class="t-s">"college"</span>: <span class="t-s">"KIET, B.Tech CS"</span>,
+  <span class="t-s">"batch"</span>: <span class="t-n">2024–2028</span>,
+  <span class="t-s">"focus"</span>: [<span class="t-s">"Full-stack"</span>, <span class="t-s">"DevOps"</span>, <span class="t-s">"AI"</span>],
+  <span class="t-s">"certified"</span>: <span class="t-s">"AWS Cloud Practitioner"</span>,
+  <span class="t-s">"won"</span>: <span class="t-s">"Innotech 2026 🏆"</span>
+}
+<span class="t-p">➜</span> <span class="t-k">git</span> push origin <span class="t-n">future</span>
+<span class="t-c"># building something new…</span></div>
     </div>
   </header>
 
+  <div class="stats">
+    <div class="stat card reveal"><div class="num g">🏆 2026</div><div class="lbl">Innotech winner with TATHYA</div></div>
+    <div class="stat card reveal"><div class="num g">2× SIH</div><div class="lbl">Institute-level selection, 2025 &amp; 2026</div></div>
+    <div class="stat card reveal"><div class="num g">AWS</div><div class="lbl">Certified Cloud Practitioner</div></div>
+    <div class="stat card reveal"><div class="num g">3</div><div class="lbl">Shipped projects: web, extension, robotics</div></div>
+  </div>
+
   <section id="projects">
-    <h2>Projects</h2>
+    <div class="sec-head reveal">
+      <p class="kicker">// projects</p>
+      <h2>Things I've built</h2>
+      <p>From a hackathon-winning platform to tools people use every day.</p>
+    </div>
+
     <div class="projects">
-      <article class="card">
-        <div class="card-head">
-          <h3>HintLadder</h3>
-          <span class="badge">Chrome extension</span>
+      <article class="card project feature reveal">
+        <div>
+          <div class="p-top">
+            <div class="p-badges"><span class="badge win">🏆 Innotech 2026 Winner</span><span class="badge v">SIH 2026</span><span class="badge c">Team project</span></div>
+            <span class="year">2026</span>
+          </div>
+          <h3>TATHYA: Secure Case &amp; Evidence Management</h3>
+          <p class="desc">Smart India Hackathon 2026 project (PS SIH26190, NCRB / Ministry of Home Affairs) for secure handling of FIRs, evidence and court documents.</p>
+          <ul class="points">
+            <li>Role-based access for 5 roles, document versioning, SHA-256 integrity checks and an append-only audit trail</li>
+            <li>Document hashes anchored on an Ethereum node for tamper-evident proof; files kept private in MinIO</li>
+            <li>OCR, full-text search and a permission-aware RAG assistant that answers only from documents the user can see</li>
+          </ul>
         </div>
-        <p>Get unstuck on LeetCode without spoiling the solution. Hints unlock in 4 levels, from the pattern name to the full approach, and the AI is never allowed to show code.</p>
+        <div class="feature-side">
+          <div class="arch">
+            <div><b>Next.js</b>Frontend</div>
+            <div><b>FastAPI</b>Backend &amp; RBAC</div>
+            <div><b>PostgreSQL</b>+ pgvector</div>
+            <div><b>MinIO</b>Private storage</div>
+            <div><b>Ethereum</b>Hash anchoring</div>
+            <div><b>RAG</b>AI assistant</div>
+          </div>
+          <ul class="tech"><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>pgvector</li><li>MinIO</li><li>Hardhat</li><li>Docker</li></ul>
+          <div class="p-links">
+            <a href="https://github.com/AYUSHDUBEY24/TATHYA--sih26-" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project half reveal">
+        <div class="p-top">
+          <div class="p-badges"><span class="badge c">Chrome Extension</span><span class="badge v">AI</span><span class="badge p">Open source</span></div>
+          <span class="year">2026</span>
+        </div>
+        <h3>HintLadder</h3>
+        <p class="desc">AI hint coach for LeetCode. Get unstuck with 4 progressive hints, from the pattern name to the full approach, without ever seeing code.</p>
         <ul class="points">
-          <li>No-spoiler guard checks every AI reply for code and retries or hides it</li>
-          <li>Prefetches the next hint so it shows instantly; falls back to another model when one is busy</li>
-          <li>Weak-topic tracker shows which topics needed the most hints</li>
-          <li>Unit tests run in GitHub Actions, which also builds the extension zip</li>
+          <li>No-spoiler guard checks every AI reply and retries or hides hints that contain code</li>
+          <li>Unit tests run in a GitHub Actions CI pipeline</li>
+          <li>Tracks hints per topic and shows your weakest topics to revise</li>
         </ul>
-        <ul class="tags" aria-label="Tech used">
-          <li>JavaScript</li><li>Chrome Extension (MV3)</li><li>Gemini API</li><li>GitHub Actions</li>
-        </ul>
-        <p class="links"><a href="https://github.com/Chandan-yad/hintladder" target="_blank" rel="noopener">View on GitHub →</a></p>
+        <ul class="tech"><li>JavaScript</li><li>Manifest V3</li><li>Gemini API</li><li>GitHub Actions</li></ul>
+        <div class="p-links">
+          <a href="https://github.com/Chandan-yad/hintladder" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>View code</a>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="card-head">
-          <h3>Heart Disease Analysis</h3>
-          <span class="badge">Data analysis</span>
+      <article class="card project half reveal">
+        <div class="p-top">
+          <div class="p-badges"><span class="badge p">Robotics</span><span class="badge v">ML</span><span class="badge c">Team project</span></div>
+          <span class="year">2025</span>
         </div>
-        <p>An analysis of heart disease risk factors, presented as interactive Tableau dashboards on demographics, lifestyle and medical conditions, served through a Flask web app.</p>
-        <ul class="tags" aria-label="Tech used">
-          <li>Python</li><li>Flask</li><li>Tableau</li><li>Gunicorn</li>
+        <h3>SENSI: Emotionally Intelligent Robot</h3>
+        <p class="desc">A robot that reads human emotions from facial expressions and responds with movement.</p>
+        <ul class="points">
+          <li>Detects emotions from faces using OpenCV and a machine learning model</li>
+          <li>Responds through servo-driven movements and sensor input on a Raspberry Pi</li>
         </ul>
-        <p class="links"><a href="https://github.com/Chandan-yad/HeartDisease_DA" target="_blank" rel="noopener">View on GitHub →</a></p>
-      </article>
-
-      <article class="card">
-        <div class="card-head">
-          <h3>Emotionally Intelligent AI</h3>
-          <span class="badge">Team project</span>
-        </div>
-        <p>Built with my team: an AI system that analyses the sentiment of a message and responds in a way that fits the user's emotion.</p>
-        <ul class="tags" aria-label="Tech used">
-          <li>Python</li><li>Machine Learning</li>
-        </ul>
+        <ul class="tech"><li>Python</li><li>OpenCV</li><li>Machine Learning</li><li>Raspberry Pi</li><li>Servos &amp; Sensors</li></ul>
       </article>
     </div>
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
+    <div class="sec-head reveal">
+      <p class="kicker">// skills</p>
+      <h2>My toolkit</h2>
+    </div>
     <div class="skills">
-      <div>
+      <div class="card skill reveal">
+        <div class="ico" style="background:rgba(139,92,246,.15)" aria-hidden="true">⌨️</div>
         <h3>Languages</h3>
-        <ul class="tags"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>JavaScript</li></ul>
+        <ul><li>C++</li><li>Python</li><li>JavaScript</li><li>SQL</li></ul>
       </div>
-      <div>
-        <h3>Web</h3>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>Flask</li><li>Chrome Extensions</li></ul>
+      <div class="card skill reveal">
+        <div class="ico" style="background:rgba(34,211,238,.15)" aria-hidden="true">☁️</div>
+        <h3>DevOps &amp; Cloud</h3>
+        <ul><li>Docker</li><li>GitHub Actions</li><li>AWS</li><li>Terraform</li><li>Linux</li><li>Bash</li><li>Git</li></ul>
       </div>
-      <div>
-        <h3>Tools &amp; DevOps</h3>
-        <ul class="tags"><li>Git</li><li>GitHub Actions</li><li>Docker</li></ul>
+      <div class="card skill reveal">
+        <div class="ico" style="background:rgba(244,114,182,.15)" aria-hidden="true">🌐</div>
+        <h3>Web &amp; Databases</h3>
+        <ul><li>HTML</li><li>CSS</li><li>Node.js</li><li>REST APIs</li><li>Chrome Extensions</li><li>Gemini API</li><li>MySQL</li><li>PostgreSQL</li></ul>
       </div>
-      <div>
-        <h3>Interests</h3>
-        <ul class="tags"><li>Data Structures</li><li>Problem Solving</li><li>AI tools</li></ul>
+      <div class="card skill reveal">
+        <div class="ico" style="background:rgba(251,191,36,.15)" aria-hidden="true">🧠</div>
+        <h3>Core CS</h3>
+        <ul><li>Data Structures &amp; Algorithms</li><li>DBMS</li><li>Operating Systems</li></ul>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>Education</h2>
-    <div class="edu">
-      <div>
-        <h3>B.Tech, Computer Science</h3>
-        <p>KIET Deemed to be University</p>
+  <section id="achievements">
+    <div class="sec-head reveal">
+      <p class="kicker">// achievements</p>
+      <h2>Wins &amp; certifications</h2>
+    </div>
+    <div class="two-col">
+      <div class="card timeline reveal">
+        <h3 class="title">Milestones</h3>
+        <ol>
+          <li class="gold"><span class="when">2026</span><h3>Winner, Innotech 2026</h3><p>College tech fest, with TATHYA (our SIH 2026 project)</p></li>
+          <li><span class="when">2026</span><h3>Smart India Hackathon 2026</h3><p>Selected at department and institute level</p></li>
+          <li><span class="when">2025</span><h3>Smart India Hackathon 2025</h3><p>Institute-level selection</p></li>
+          <li><span class="when">2025</span><h3>Innotech 2025</h3><p>Department-level selection</p></li>
+        </ol>
       </div>
-      <p>3rd Year</p>
+      <div class="card certs reveal">
+        <h3 class="title">Certifications</h3>
+        <div class="cert"><div class="ci" style="background:rgba(251,191,36,.15);color:var(--amber)">AWS</div><div><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></div></div>
+        <div class="cert"><div class="ci" style="background:rgba(244,63,94,.15);color:#fb7185">RH</div><div><b>Linux &amp; Open Source Fundamentals</b><span>Red Hat</span></div></div>
+        <div class="cert"><div class="ci" style="background:rgba(239,68,68,.15);color:#f87171">OR</div><div><b>SQL Database</b><span>Oracle</span></div></div>
+        <div class="cert"><div class="ci" style="background:rgba(34,211,238,.15);color:var(--cyan)">IS</div><div><b>CS Foundations</b><span>Infosys Springboard</span></div></div>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>Let's connect</h2>
-    <p>Open to internships and interesting projects. The best way to reach me is LinkedIn.</p>
+  <section id="education">
+    <div class="sec-head reveal">
+      <p class="kicker">// education</p>
+      <h2>Education</h2>
+    </div>
+    <div class="card edu reveal">
+      <div class="edu-left">
+        <div class="edu-ico" aria-hidden="true">🎓</div>
+        <div>
+          <h3>B.Tech in Computer Science</h3>
+          <p>KIET Group of Institutions, Ghaziabad</p>
+        </div>
+      </div>
+      <span class="yr">2024 – 2028</span>
+    </div>
+  </section>
+
+  <div id="contact" class="contact reveal">
+    <p class="kicker">// contact</p>
+    <h2>Let's build something <span class="grad-text">together</span></h2>
+    <p>I'm looking for internships where I can ship real things. If you have a role or a project in mind, my inbox is open.</p>
     <div class="actions">
-      <a class="btn primary" href="https://www.linkedin.com/in/chandan-kumar-yadav-627436327/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/Chandan-yad" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
-      <a class="btn" href="https://leetcode.com/u/2428cs1813/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-2.365-1.89-5.832-1.63-7.872.633l-2.788 2.985v-.001c-.802.86-1.319 1.904-1.505 3.228-.065.467-.073.96-.021 1.496.027.265.067.529.128.79.015.065.029.13.043.195l.104.42c.689 2.556 2.564 4.439 5.06 5.097l.007.003c.122.029.246.054.371.073a6.029 6.029 0 0 0 1.928-.01 6.53 6.53 0 0 0 .8-.14l.045-.012c1.378-.39 2.638-1.113 3.627-2.096l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392c-.3.3-.65.539-1.033.706a2.895 2.895 0 0 1-.916.161c-.315.007-.632-.041-.936-.134a3.23 3.23 0 0 1-1.072-.524l-4.277-4.193c-.652-.64-.972-1.469-.948-2.263z"/></svg>LeetCode</a>
+      <a class="btn primary" href="mailto:chandan79700@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>chandan79700@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/chandan-kumar-yadav-627436327/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Chandan Yadav</div>
+  <div class="wrap">Designed &amp; built by Chandan Kumar Yadav · © 2026 · <a href="https://github.com/Chandan-yad/Portfolio" target="_blank" rel="noopener">Source</a></div>
 </footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Card spotlight follows the cursor
+  document.querySelectorAll('.card').forEach(card => card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Typing roles
+  if (!reduce) {
+    const words = ['secure full-stack systems', 'AI-powered tools', 'CI/CD pipelines', 'things that ship'];
+    const el = document.getElementById('typed');
+    let w = 0, i = words[0].length, deleting = true;
+    setTimeout(function tick() {
+      const word = words[w];
+      i += deleting ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; }
+      else if (!deleting && i === words[w].length) { deleting = true; return setTimeout(tick, 1800); }
+      setTimeout(tick, deleting ? 35 : 70);
+    }, 2200);
+  }
+</script>
 </body>
 </html>
